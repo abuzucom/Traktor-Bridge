@@ -10,6 +10,11 @@ This project follows [Semantic Versioning 2.0.0](https://semver.org/):
 
 ## [Unreleased]
 
+### Added
+
+- Added a Roadmap section to the README. It links the task index in the
+  GitHub issues.
+
 ### Fixed
 
 - Prevented export-format changes from dereferencing a nonexistent CDJ model control.
