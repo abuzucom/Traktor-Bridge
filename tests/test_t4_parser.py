@@ -51,7 +51,7 @@ T4_NML = '''<?xml version="1.0" encoding="UTF-8"?>
 
 
 class TraktorPro4ParserTests(unittest.TestCase):
-    def test_parses_t4_metadata_grids_stems_and_dynamic_playlists(self):
+    def test_parses_t4_metadata_and_playlists(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             nml_path = Path(temp_dir) / 'collection.nml'
             nml_path.write_text(T4_NML, encoding='utf-8')

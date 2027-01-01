@@ -190,7 +190,7 @@ class CDJExportEngine:
 
         def md5sum(file_path: Path) -> str:
             """Calculer hash MD5 d'un fichier"""
-            md5 = hashlib.md5()
+            md5 = hashlib.md5()  # Local copy comparison, non-security use
             with open(file_path, 'rb') as f:
                 for chunk in iter(lambda: f.read(8192), b''):
                     md5.update(chunk)

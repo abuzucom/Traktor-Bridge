@@ -33,7 +33,7 @@ except ModuleNotFoundError as error:
 
 
 class ParserControlFlowTests(unittest.TestCase):
-    def test_empty_t4_feature_markers_select_v20(self):
+    def test_empty_t4_markers_select_v20(self):
         nml = '''<NML>
   <COLLECTION />
   <STEMS />
@@ -46,7 +46,7 @@ class ParserControlFlowTests(unittest.TestCase):
 
         self.assertEqual(parser.version, NMLVersion.V20)
 
-    def test_validate_track_accepts_cue_without_hotcue_key(self):
+    def test_cue_without_hotcue_is_valid(self):
         nml = '<NML><COLLECTION /></NML>'
         with tempfile.TemporaryDirectory() as temp_dir:
             path = Path(temp_dir) / 'collection.nml'
@@ -62,7 +62,7 @@ class ParserControlFlowTests(unittest.TestCase):
 
 
 class PDBControlFlowTests(unittest.TestCase):
-    def test_track_row_reserves_and_writes_all_string_offsets(self):
+    def test_track_row_writes_string_offsets(self):
         track = Track()
         track.title = 'Title'
         track.file_path = 'C:/Music/track.mp3'
@@ -82,7 +82,7 @@ class PDBControlFlowTests(unittest.TestCase):
         self.assertEqual(row._ensure_relative_path('/Users/dj/Music/track.mp3'), 'Contents/track.mp3')
         self.assertEqual(row._convert_rating(300), 5)
 
-    def test_oversized_row_is_not_reported_as_written(self):
+    def test_oversized_row_not_reported_written(self):
         page = Page(PageType.TRACKS, 1, page_size=64)
         self.assertFalse(page.add_row(b'x' * 100))
 
@@ -96,14 +96,14 @@ class PDBControlFlowTests(unittest.TestCase):
 
         self.assertEqual(len(page.to_bytes()), 4096)
 
-    def test_new_reference_page_keeps_its_table_type(self):
+    def test_reference_page_keeps_table_type(self):
         exporter = PDBExporter()
         pages = exporter._create_table_pages(PageType.ARTISTS)
         exporter._add_row_to_pages(pages, b'artist', PageType.ARTISTS)
 
         self.assertEqual(pages[0].header.type, PageType.ARTISTS)
 
-    def test_page_heap_does_not_overlap_row_index(self):
+    def test_page_heap_avoids_row_index(self):
         self.assertEqual(INDEX_GROUP_SIZE, 0x24)
         page = Page(PageType.TRACKS, 1, page_size=4096)
         row = b'A' * (4096 - 40 - INDEX_GROUP_SIZE)
@@ -199,7 +199,7 @@ class GUIControlFlowTests(unittest.TestCase):
     def setUpClass(cls):
         cls.application = QApplication.instance() or QApplication([])
 
-    def test_m3u_format_update_uses_existing_controls(self):
+    def test_m3u_update_uses_existing_controls(self):
         window = ConverterGUI()
         try:
             window._change_export_format('M3U')

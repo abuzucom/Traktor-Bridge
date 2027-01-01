@@ -126,7 +126,7 @@ class ANLZPathManager:
         
         # Générer hash du track_id pour folder structure
         hash_input = f"track_{track_id}".encode('utf-8')
-        hash_digest = hashlib.md5(hash_input).hexdigest()
+        hash_digest = hashlib.md5(hash_input).hexdigest()  # Folder name only, non-security use
         
         # Folder P### (3 digits basé sur track_id)
         folder_id = (track_id % 1000)

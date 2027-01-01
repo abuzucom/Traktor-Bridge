@@ -1,15 +1,13 @@
+node_modules/
 .git/
+dist/
+.next/
+*.lock
 *.log
+coverage/
+.env*
+!.env.example
 __pycache__/
-*.py[cod]
-.venv/
-venv/
-env/
-.pytest_cache/
-export/
-exports/
-converter_config.json
-old/*.zip
 
 # Ignore duplicate rule copies for other tools
 .cursorrules
@@ -19,3 +17,14 @@ old/*.zip
 .github/copilot-instructions.md
 GEMINI.md
 CONVENTIONS.md
+
+# Local entries
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+export/
+exports/
+converter_config.json
+old/*.zip
