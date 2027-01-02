@@ -40,6 +40,7 @@ See [NOTICE.md](NOTICE.md) for the upstream licensing status and attribution ter
 - [Version 2.1.0 Changes](#version-210-changes)
 - [Changelog](CHANGELOG.md)
 - [Versioning](#versioning)
+- [Roadmap](#roadmap)
 - [License & Usage](#license--usage)
 - [Disclaimers & Warranty](#disclaimers--warranty)
 
@@ -188,6 +189,11 @@ See the complete [CHANGELOG](CHANGELOG.md).
 ## Versioning
 
 Traktor Bridge follows [Semantic Versioning 2.0.0](https://semver.org/). The canonical application version is stored in `version.py` and is displayed by the GUI.
+
+## Roadmap
+
+The roadmap lives in GitHub issues. The [task index](https://github.com/abuzucom/Traktor-Bridge/issues/4) shows
+which tasks can start now.
 
 ## License & Usage
 

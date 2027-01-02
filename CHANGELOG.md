@@ -22,6 +22,11 @@ This project follows [Semantic Versioning 2.0.0](https://semver.org/):
   other names.
 - Approve the account name in one tracked compiled Python file.
 
+### Added
+
+- Added a Roadmap section to the README. It links the task index in the
+  GitHub issues.
+
 ### Fixed
 
 - Prevented export-format changes from dereferencing a nonexistent CDJ model control.
