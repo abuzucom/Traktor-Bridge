@@ -385,7 +385,7 @@ While no official XSD exists, the format follows these rules:
 #### File Path Handling
 ```xml
 <!-- Windows path -->
-Location="file://localhost/C:/Users/DJ/Music/track.mp3"
+Location="file://localhost/C:/Users/User/Music/track.mp3"
 
 <!-- macOS/Linux path -->  
 Location="file://localhost/Users/DJ/Music/track.mp3"

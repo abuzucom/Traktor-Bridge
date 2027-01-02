@@ -79,7 +79,7 @@ class PDBControlFlowTests(unittest.TestCase):
         self.assertIn(b'track.mp3', data)
         self.assertEqual(row._ensure_relative_path('C:/Music/track.mp3'), 'Contents/track.mp3')
         self.assertEqual(row._ensure_relative_path('/home/user/music/track.mp3'), 'Contents/track.mp3')
-        self.assertEqual(row._ensure_relative_path('/Users/dj/Music/track.mp3'), 'Contents/track.mp3')
+        self.assertEqual(row._ensure_relative_path('/Users/user/Music/track.mp3'), 'Contents/track.mp3')
         self.assertEqual(row._convert_rating(300), 5)
 
     def test_oversized_row_not_reported_written(self):

@@ -18,6 +18,9 @@ This project follows [Semantic Versioning 2.0.0](https://semver.org/):
   euler, and freeman reviews run on every pull request. The adorno, generay,
   and havel reviews run on a label.
 - Rename `readme.md` to `README.md`. The policy tests read that exact name.
+- Use a placeholder user name in sample paths. The local path gate rejects
+  other names.
+- Approve the account name in one tracked compiled Python file.
 
 ### Fixed
 
